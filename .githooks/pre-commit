@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+email=$(git var GIT_AUTHOR_IDENT | sed -n 's/.*<\([^>]*\)>.*/\1/p')
+case "$email" in
+  *noreply*) ;;
+  *) echo "Use your GitHub noreply email before committing." >&2; exit 1 ;;
+esac
+export PRIVACY_STAGED=1
+if command -v python3 >/dev/null 2>&1; then
+  exec python3 tools/privacy_check.py
+fi
+exec python tools/privacy_check.py

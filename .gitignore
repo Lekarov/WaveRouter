@@ -1,0 +1,53 @@
+# Environnement virtuel Python
+.venv/
+venv/
+
+# Fichiers compilés Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Build PyInstaller
+build/
+dist/
+*.spec
+
+# Outil tiers non redistribuable (voir README) : à télécharger séparément
+SoundVolumeView.exe
+
+# Fichiers de config/éditeur
+.vscode/
+.idea/
+*.log
+
+# Cache des outils de test
+.pytest_cache/
+
+# Notes de dev locales, jamais publiées
+CLAUDE.md
+
+# Private machine data must stay local
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+*.p12
+*.pfx
+*.log
+*.dmp
+*.local.*
+*credentials*.json
+*token*.json
+owner.json
+appdata_org.local.txt
+catalogue_base_url.local.txt
+
+# Reproducible generated files stay local
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*client_secret*.json
+cookies*.json
+*.session
