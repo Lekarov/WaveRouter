@@ -34,13 +34,17 @@ for name in filter(None, files):
         if secret and not re.search(r"example|exemple|your|votre|change|xxx|dummy|fake|123456789|abcdef", line, re.I):
             errors.append((name, number, "possible secret; value hidden"))
 # Check both identities: GitHub's API can otherwise default to a profile name.
-safe_names = {"Project Maintainer", "github-actions[bot]", "dependabot[bot]"}
+safe_names = {"Project Maintainer", "github-actions[bot]", "dependabot[bot]", "GitHub"}
 identities = subprocess.check_output(
     ["git", "log", "--all", "--format=%an%x00%ae%x00%cn%x00%ce"], cwd=ROOT
 ).decode().splitlines()
 for identity in identities:
     author, author_email, committer, committer_email = identity.split("\0")
-    if author not in safe_names or committer not in safe_names:
+    # Web merges use the contributor's public GitHub profile as author.
+    # Keep that existing public attribution without allowing arbitrary local names.
+    github_generated = (committer == "GitHub" and committer_email == "noreply@github.com"
+                        and author_email.lower().endswith("@users.noreply.github.com"))
+    if (author not in safe_names and not github_generated) or committer not in safe_names:
         errors.append((".git", 0, "use a neutral commit name; run tools/setup_privacy.py"))
     if any("noreply" not in email.lower() for email in (author_email, committer_email)):
         errors.append((".git", 0, "author and committer must use noreply email addresses"))
